@@ -48,11 +48,10 @@ run:
 		--security-opt label=type:container_runtime_t \
 		-v /tmp/.X11-unix:/tmp/.X11-unix \
 		--device /dev/dri \
-		-v "$(HOME)"/.Xauthority:"/home/${UNAME}/.Xauthority":Z \
 		--device /dev/video0 \
 		-e DISPLAY \
 		-e XAUTHORITY \
-		-v ${XAUTHORITY}:${XAUTHORITY} \
+		-v ${XAUTHORITY}:${XAUTHORITY}:Z \
 		-v /etc/machine-id:/etc/machine-id \
 		-v "$(HOME)"/.config/pulse/cookie:/home/${UNAME}/.config/pulse/cookie \
 		-v /run/user/${UUID}/pulse:/run/user/${UUID}/pulse \
